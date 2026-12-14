@@ -1,6 +1,7 @@
 import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import PhaseStepper from './licensing/PhaseStepper';
 import LicensingDetails from './licensing/LicensingDetails';
+import RequestNumbers from './licensing/RequestNumbers';
 import InfoPhase from './licensing/InfoPhase';
 import RequestPhase from './licensing/RequestPhase';
 import ConditionsPhase from './licensing/ConditionsPhase';
@@ -127,6 +128,7 @@ export default function LicensingTab({ client, onUpdate, reminders = [], onRemin
         info={ld.info}
         onChange={(p) => updateSection('info', p)}
       />
+      <RequestNumbers application={ld.application} onChange={(p) => updateSection('application', p)} />
       {shownPhase === LICENSING_PHASE_INFO && (
         <InfoPhase
           info={ld.info}

@@ -20,9 +20,8 @@ import {
   buildInitialDetailed, HACHANA_COLS, HAFKADA_COLS, PIRSOOM_COLS, ISHUR_COLS,
 } from '../components/DetailedTab';
 import { DOC_COLUMNS, DOC_LABELS, ONLINE_INFO_STATUS_COLORS, PERSON_FIELDS } from '../components/licensing/InfoPhase';
-import {
-  REQUEST_NUMBER_FIELDS, SUBMISSION_COLUMNS, ACTION_COLUMNS, MEETING_COLUMNS, isActionDone,
-} from '../components/licensing/RequestPhase';
+import { SUBMISSION_COLUMNS, ACTION_COLUMNS, MEETING_COLUMNS, isActionDone } from '../components/licensing/RequestPhase';
+import { REQUEST_NUMBER_FIELDS } from '../components/licensing/RequestNumbers';
 import { CONDITION_COLUMNS, PERMIT_COLUMNS, permitBoxRows } from '../components/licensing/ConditionsPhase';
 import { CONFIRMATION_COLUMNS } from '../components/licensing/ConfirmationPhase';
 import { FORM4_COLUMNS } from '../components/licensing/Form4Phase';
