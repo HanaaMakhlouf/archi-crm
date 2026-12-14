@@ -55,3 +55,12 @@ describe('describeChangeLines (activity log)', () => {
     expect(describeChangeLines(null, null)).toEqual([]);
   });
 });
+
+test('folder and offer links: no path in the summary, and the name is not repeated', () => {
+  const prev = { file_link_2_path: '', file_link_2_name: '' };
+  const folder = { file_link_2_path: 'W:\\WORK1\\work\\kfarem\\x', file_link_2_name: 'x' };
+  expect(describeClientChange(folder, prev)).toBe('מחיצה: נוסף');
+  expect(describeClientChange({ file_link_2_path: 'W:\\y', file_link_2_name: 'y' }, folder)).toBe('מחיצה: עודכן');
+  expect(describeChangeLines({ file_link_1_path: '', file_link_1_name: '' }, { file_link_1_path: 'C:\\a.pdf', file_link_1_name: 'a' }))
+    .toEqual(['קובץ הצעה: הוסר']);
+});

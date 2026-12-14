@@ -6,6 +6,7 @@ import {
   RELIEF_STATUS_OPTIONS, INSTITUTE_STATUS_OPTIONS, YES_NO_OPTIONS,
   ONLINE_PERMIT_STATUS_OPTIONS, SUPERVISION_STATUS_OPTIONS, BUILDING_ASSIGN_STATUS_OPTIONS,
   TAKANA_STATUS_OPTIONS, ESTATE_NOTICE_STATUS_OPTIONS, ESTATE_NOTICE_OLD_STATUS_OPTIONS,
+  FILE_LINK_1_PATH, FILE_LINK_1_NAME, FILE_LINK_2_PATH, FILE_LINK_2_NAME, FILE_LINK_LABEL_1, FILE_LINK_LABEL_2,
 } from '../constants';
 import { OFFER_OPTIONS, DISCIPLINE_OPTIONS, WORK_PLANS_OPTIONS } from '../components/planning/planningData';
 import { HACHANA_OPTIONS, HAFKADA_ISHUR_OPTIONS, PIRSOOM_OPTIONS } from '../components/DetailedTab';
@@ -20,6 +21,8 @@ const FIELD_LABELS = {
   planning_data: 'תכנון', licensing_data: 'רישוי', detailed_data: 'תיק מפורט',
   type_attributes: 'פרטי סוג', archived_at: 'מצב תיק',
   online_request_number: "מס' בקשה לזמין", public_use: 'שימוש ציבורי', reliefs: 'הקלות / שימוש חורג',
+  [FILE_LINK_1_PATH]: `קובץ ${FILE_LINK_LABEL_1}`, [FILE_LINK_1_NAME]: `שם קובץ ${FILE_LINK_LABEL_1}`,
+  [FILE_LINK_2_PATH]: FILE_LINK_LABEL_2, [FILE_LINK_2_NAME]: `שם ${FILE_LINK_LABEL_2}`,
   // planning_data sections
   offer: 'הצעה', visualization: 'הדמיה', disciplines: 'תחומים',
   construction: 'קונסטרוקציה', water: 'מים', electricity: 'חשמל',
@@ -113,6 +116,17 @@ function collectChangedLeaves(oldVal, newVal, path = [], out = []) {
 // Rows added to / removed from a table read better as a count than as a list.
 const isRowList = (v) => Array.isArray(v) && v.some(isPlainObject);
 
+// File / folder links: a long server path says nothing in a summary — only
+// whether one was set or removed. A link's name changes with its path, so
+// it's left out then.
+const LINK_PATH_KEYS = new Set([FILE_LINK_1_PATH, FILE_LINK_2_PATH]);
+const LINK_NAME_OF_PATH = { [FILE_LINK_1_NAME]: FILE_LINK_1_PATH, [FILE_LINK_2_NAME]: FILE_LINK_2_PATH };
+
+const linkChangeText = (oldVal, newVal) => {
+  if (!newVal) return 'הוסר';
+  return oldVal ? 'עודכן' : 'נוסף';
+};
+
 function leafValueText(leafKey, value) {
   if (leafKey === 'archived_at') return value ? 'סגור (בארכיון)' : 'פעיל';
   if (isRowList(value)) return `${value.length} שורות`;
@@ -159,6 +173,11 @@ function describeChangeParts(updates, previousClient, all) {
     }
 
     if (sameValue(oldVal, newVal)) continue;
+    if (LINK_NAME_OF_PATH[key] in updates) continue;
+    if (LINK_PATH_KEYS.has(key)) {
+      parts.push(`${sectionLabel}: ${linkChangeText(oldVal, newVal)}`);
+      continue;
+    }
     parts.push(describeLeaf(sectionLabel, { path: [], key, value: newVal, oldValue: oldVal }, all));
   }
   return parts;
